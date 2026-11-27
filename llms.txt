@@ -1,0 +1,29 @@
+# Pavel Fabrikantov
+
+> SVP of Product and Technology at Semrush, now part of Adobe. Building SoloHQ AI, the company map that lets agents run an SMB autonomously.
+
+Hi, I'm Pavel Fabrikantov, SVP of Product and Technology at Semrush, now part of Adobe.
+
+I run Semrush's AI and data portfolio. Among other products and businesses: built Semrush Local into a $6M+ ARR business unit, launched the company's first GEO product, created the DaaS business, and scaled the portfolio to $200M+ ARR. Along the way, Semrush went from private, through a 2021 NYSE listing, to a $1.9B acquisition by Adobe in 2026.
+
+Before that: multiple SaaS startups, enterprise consulting for banks. Background in fuzzy logic research (PhD ABD), engineering, and economics.
+
+## Selected work
+
+- [SoloHQ AI](https://solohq.ai/): the company map that lets agents run an SMB autonomously
+- [Semrush One](https://www.semrush.com/lp/semrush-one/en/)
+- [Semrush Local](https://www.semrush.com/apps/local-seo/)
+- [Semrush Data](https://enterprise.semrush.com/data/)
+- [Semrush Trends](https://www.semrush.com/apps/semrush-traffic-and-market/)
+- [Semrush Agency](https://agencies.semrush.com/)
+
+## Writing
+
+- [notes.md newsletter](https://pfabrikantov.substack.com/): essays and notes on books, places, and memory
+- [On Reading Sebald](https://pfabrikantov.substack.com/p/on-reading-sebald)
+
+## Contact
+
+- [LinkedIn](https://www.linkedin.com/in/fabrikantov/)
+- [X/Twitter](https://x.com/p_fabrikantov)
+- [Goodreads](https://www.goodreads.com/user/show/79385362-pavel)

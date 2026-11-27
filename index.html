@@ -44,42 +44,448 @@
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Pavel Fabrikantov",
-        "url": "https://pavel-f.com",
-        "image": "https://pavel-f.com/og-image.png",
-        "jobTitle": "SVP of Product and Technology",
-        "worksFor": {
-            "@type": "Organization",
-            "name": "Semrush",
-            "url": "https://www.semrush.com"
-        },
-        "alumniOf": "Engineering, Fuzzy Logic, Economics",
-        "knowsAbout": ["Product Management", "Product Development", "AI Products", "Business Strategy", "Engineering"],
-        "sameAs": [
-            "https://www.linkedin.com/in/fabrikantov/",
-            "https://solohq.ai/"
-        ]
+        "@type": "ProfilePage",
+        "url": "https://pavel-f.com/",
+        "mainEntity": {
+            "@type": "Person",
+            "name": "Pavel Fabrikantov",
+            "url": "https://pavel-f.com/",
+            "image": "https://pavel-f.com/og-image.png",
+            "jobTitle": "SVP of Product and Technology",
+            "description": "SVP of Product and Technology at Semrush, now part of Adobe. Runs Semrush's AI and data portfolio. Building SoloHQ AI.",
+            "worksFor": {
+                "@type": "Organization",
+                "name": "Semrush",
+                "url": "https://www.semrush.com",
+                "parentOrganization": { "@type": "Organization", "name": "Adobe", "url": "https://www.adobe.com" }
+            },
+            "knowsAbout": ["Product Management", "Product Development", "AI Products", "Data as a Service", "Local SEO", "Generative Engine Optimization", "Business Strategy", "Engineering", "Fuzzy Logic", "Economics"],
+            "sameAs": [
+                "https://www.linkedin.com/in/fabrikantov/",
+                "https://x.com/p_fabrikantov",
+                "https://pfabrikantov.substack.com/",
+                "https://www.goodreads.com/user/show/79385362-pavel",
+                "https://solohq.ai/"
+            ]
+        }
     }
     </script>
 
+    <script>document.documentElement.classList.add('js');</script>
     <style>
+        :root {
+            --line: 34px;
+            --read: 38vh;
+            --tilt: -45deg;
+            --mark: #E2472C;
+            --silver: #DADBD8;
+            --hair: rgba(26, 26, 26, 0.16);
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        html { scroll-behavior: smooth; background: var(--silver); }
+
         body {
             font-family: 'JetBrains Mono', monospace;
             font-size: 14.4px;
             line-height: 1.3;
             color: #1A1A1A;
-            max-width: 650px;
-            margin: 0 auto;
-            padding: 20px;
-            background-color: #fff;
         }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(115deg, #D6D7D4 0%, #E5E5E2 30%, #D3D4D1 58%, #E1E1DE 80%, #D5D6D3 100%);
+        }
+
+        h2 {
+            font-size: 1.4em;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        p { margin-bottom: 10px; }
+
+        a {
+            color: #0000EE;
+            text-decoration: none;
+        }
+
+        a:hover { text-decoration: underline; }
+
+        :focus-visible { outline: 2px solid #0000EE; outline-offset: 2px; }
+
+        .sr {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(260px, 30fr) minmax(0, 70fr);
+            column-gap: 64px;
+            padding: 0 20px;
+        }
+
+        /* Column 2: short story with a travelling marker */
+        .story {
+            position: sticky;
+            top: 0;
+            align-self: start;
+            height: 100vh;
+            height: 100svh;
+            padding-top: var(--line);
+        }
+
+        .story p {
+            font-size: 1.25em;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .seg {
+            --a: 0%;
+            --b: 0%;
+            background-image: linear-gradient(90deg,
+                transparent var(--a), var(--mark) var(--a),
+                var(--mark) var(--b), transparent var(--b));
+            background-repeat: no-repeat;
+            background-size: 100% 84%;
+            background-position: 0 55%;
+        }
+
+        .story a {
+            display: block;
+            color: inherit;
+        }
+
+        .now { display: none; }
+
+        /* Column 3: one continuous feed told in scenes */
+        .feed {
+            min-width: 0;
+            max-width: 720px;
+            padding-top: var(--line);
+            font-size: clamp(17px, 1.25vw, 19px);
+            line-height: 1.5;
+        }
+
+        .feed h2 { font-size: 1.2em; margin-bottom: 16px; }
+
+        .entry {
+            scroll-margin-top: var(--read);
+            padding-bottom: 72px;
+        }
+
+        .entry > p { max-width: 34em; margin-bottom: 24px; }
+
+        .links { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 24px; max-width: 34em; }
+
+        .plot .street { stroke: rgba(26, 26, 26, 0.12); stroke-width: 1; fill: none; }
+        .plot .node { fill: #DADBD8; stroke: #1A1A1A; stroke-width: 1; }
+
+        .products dt { white-space: nowrap; }
+        .log.products div { grid-template-columns: 10em minmax(0, 1fr); }
+        .ledgers.static { --p: 1; margin-top: 16px; }
+        .ledgers.static .ledger { --at: 0; }
+
+        .entry:last-of-type {
+            min-height: calc(100vh - var(--read) + 24px);
+            padding-bottom: 24px;
+        }
+
+        .contact-info { margin-bottom: 4px !important; }
+
+        .work-line { line-height: 2; }
+        .work-line a { white-space: nowrap; }
+
+        .work-line .sep {
+            color: #666;
+            margin: 0 6px;
+        }
+
+        .scene { --p: 1; margin: 0; }
+        .pinned .scene.flat .stage { top: 32px; display: flex; }
+        .scene.flat .hook, .pinned .scene.flat .hook { opacity: 1; font-size: 1em; line-height: 1.5; margin: 0 0 8px; transition: opacity .18s ease; }
+        .pinned .scene.flat .hook { opacity: 1; color: #595959; }
+        .pinned .scene.flat .hook.on { color: #1A1A1A; }
+        .plot .ghost { fill: none; stroke: rgba(26, 26, 26, 0.18); stroke-width: 1; }
+        .story .seg, .now .seg { color: #000; }
+        .story p { text-wrap: pretty; }
+        .story a { width: fit-content; }
+        .entry[tabindex]:focus { outline: none; }
+        .layout { max-width: 1480px; margin-inline: auto; }
+        .feed { max-width: clamp(720px, 46vw, 880px); }
+        .cv img { aspect-ratio: 2 / 3; object-fit: cover; }
+        #fiction .books { margin-top: 0; padding-top: 32px; border-top: 1px solid var(--hair); }
+        .scene.flat .frame > svg { margin-bottom: 24px; }
+        .scene:last-child { margin-bottom: 0; }
+
+        .stage { display: flex; flex-direction: column; }
+
+        .feed .name { font-size: 14px; font-weight: 400; line-height: 1.5; margin-bottom: 8px; order: 0; }
+        .pulls blockquote { font-size: clamp(20px, 1.55vw, 24px); line-height: 1.35; max-width: 30em; margin-bottom: 24px; }
+
+        .hook {
+            order: var(--o, 1);
+            font-size: clamp(20px, 1.55vw, 24px);
+            line-height: 1.35;
+            max-width: 30em;
+            margin: 0 0 24px;
+        }
+
+        .hook.lead { margin: 0; }
+
+        .frame { position: relative; }
+        .frame > svg, .frame > img { display: block; width: 100%; height: auto; }
+
+        .plot { overflow: visible; }
+        .plot text { font: 11px 'JetBrains Mono', monospace; fill: #1A1A1A; }
+        .plot .ln { fill: none; stroke: #1A1A1A; stroke-width: 1; }
+        .plot .ln.r { stroke: var(--mark); stroke-width: 1.5; }
+        .plot .ink { fill: #1A1A1A; }
+        .plot .red { fill: var(--mark); }
+        .plot .red-line { fill: none; stroke: var(--mark); stroke-width: 1.5; }
+        .plot .stop { fill: #DADBD8; stroke: #1A1A1A; stroke-width: 1; }
+
+        .draw {
+            --t: clamp(0, calc((var(--p) - var(--from)) / (var(--to) - var(--from))), 1);
+            stroke-dasharray: 1;
+            stroke-dashoffset: calc(1 - var(--t));
+        }
+
+        .cur {
+            --t: clamp(0, calc((var(--p) - var(--from)) / (var(--to) - var(--from))), 1);
+            transform: translateX(calc(var(--t) * var(--dx)));
+        }
+
+        .agent {
+            --g1: clamp(0, calc((var(--p) - .04) / .15), 1);
+            --g2: clamp(0, calc((var(--p) - .27) / .05), 1);
+            --g3: clamp(0, calc((var(--p) - .35) / .05), 1);
+            --g4: clamp(0, calc((var(--p) - .40) / .05), 1);
+            transform: translate(calc((var(--g1) * 270 + var(--g4) * 130) * 1px), calc((var(--g3) - var(--g2)) * 120px));
+        }
+
+        .pop { opacity: calc((var(--p) - var(--at)) * 1000); transition: opacity .18s ease; }
+        .win { opacity: calc(min(var(--p) - var(--at), var(--until) - var(--p)) * 1000); transition: opacity .18s ease; }
+
+        .ledgers { order: 20; margin-top: 16px; }
+
+        .ledger {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            opacity: calc((var(--p) - var(--at)) * 1000);
+            transition: opacity .18s ease;
+        }
+
+        .ledger i { flex: 1; border-bottom: 1px dotted #1A1A1A; }
+        .ledger b { font-weight: 500; }
+
+        @media (min-width: 861px) {
+            .ledger span, .ledger b { white-space: nowrap; }
+        }
+
+        html:not(.pinned) .frame { display: contents; }
+        html:not(.pinned) .frame > svg { order: 2; margin-bottom: 24px; }
+        html:not(.pinned) .frame > img { order: 4; margin-bottom: 24px; }
+        html:not(.pinned) .wipe { display: none; }
+
+        .pinned .scene::after { content: ''; display: block; height: calc(var(--run) * 1svh); }
+        .pinned .stage {
+            position: sticky;
+            top: clamp(32px, 9vh, 88px);
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .pinned .name { grid-area: 1 / 1; justify-self: start; }
+        .pinned .scene .hook { grid-area: 2 / 1; opacity: 0; transition: opacity .18s ease; }
+        .pinned .scene .hook.on { opacity: 1; }
+        .pinned .frame { grid-area: 3 / 1; }
+        .pinned .frame.shot {
+            --t: clamp(0, calc((var(--p) - var(--wipe-a)) / (var(--wipe-b) - var(--wipe-a))), 1);
+            width: min(100%, calc((100svh - 300px) * 1.7778));
+            aspect-ratio: 16 / 9;
+        }
+        .pinned .ledgers { grid-area: 4 / 1; width: min(100%, calc((100svh - 300px) * 1.7778)); }
+        .pinned .frame.shot > svg, .pinned .frame.shot > img { position: absolute; inset: 0; height: 100%; }
+        .pinned .frame.shot > svg { clip-path: inset(calc(var(--t) * 100%) -8px -8px -8px); }
+        .pinned .frame.shot > img { clip-path: inset(0 0 calc((1 - var(--t)) * 100%) 0); }
+
+        .wipe {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #1A1A1A;
+            top: calc(var(--t) * 100%);
+            opacity: calc(var(--t) * (1 - var(--t)) * 1000);
+        }
+
+        .log div {
+            display: grid;
+            grid-template-columns: 7em minmax(0, 1fr);
+            gap: 16px;
+            padding: 8px 0;
+            border-top: 1px solid var(--hair);
+        }
+
+        .log dt { color: #555; }
+
+        .books {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 32px 24px;
+            margin-top: 16px;
+        }
+
+        .bk:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+        .bk {
+            display: grid;
+            grid-template-columns: 88px minmax(0, 1fr);
+            gap: 16px;
+            align-items: start;
+        }
+
+        .cv img { display: block; width: 100%; height: auto; }
+        .bk .t { display: block; font-size: 16px; font-weight: 500; line-height: 1.3; }
+        .au { display: block; margin-top: 2px; font-size: 14px; color: #555; }
+        .bk blockquote { margin-top: 8px; font-size: 14px; line-height: 1.45; }
+        .bk cite { display: block; margin-top: 4px; font-size: 13px; font-style: normal; color: #555; }
+
+                footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--hair);
+            color: #555;
+            font-size: 13px;
+        }
+
+        footer p { margin: 0; }
+
+        @media (max-width: 860px) {
+            :root { --line: 52px; --read: 30vh; }
+
+            body { font-size: 14px; }
+
+            .layout {
+                display: block;
+                padding: 0 15px;
+            }
+
+            .story {
+                position: static;
+                height: auto;
+                padding: 8px 0 20px;
+            }
+
+            .now {
+                display: block;
+                position: sticky;
+                top: 0;
+                z-index: 2;
+                margin: 0 -15px;
+                padding: 11px 15px;
+                background: var(--silver);
+                border-block: 1px solid var(--hair);
+                line-height: 1.3;
+                height: calc(2.6em + 24px);
+                overflow: hidden;
+            }
+
+
+            .feed { padding-top: 24px; max-width: none; font-size: 17px; }
+            .log.products div { grid-template-columns: 1fr; }
+
+            .entry {
+                padding-bottom: 72px;
+            }
+
+            .entry > p { max-width: none; }
+            .plot text { font-size: 16px; }
+            html { scroll-padding-top: 76px; }
+            .story a { padding-block: 9px; }
+            .links { gap: 0 24px; }
+            .links a { display: inline-block; padding-block: 11px; }
+            .feed .name a, .bk .t { display: inline-block; padding-block: 11px; margin-block: -11px; }
+            html:not(.pinned) .scene .ledgers { margin-top: 0; }
+            .ledger { flex-direction: column; gap: 0; padding: 8px 0; border-top: 1px solid var(--hair); }
+            .ledger i { display: none; }
+            .log div { grid-template-columns: 1fr; gap: 0; }
+            .books { grid-template-columns: 1fr; gap: 24px; }
+            .bk { grid-template-columns: 72px minmax(0, 1fr); }
+        }
+
+        @media (max-width: 350px) {
+            .plot text { font-size: 16.5px; }
+            html:not(.pinned) .frame > svg { width: calc(100% + 30px); margin-inline: -15px; }
+        }
+
+        @media (min-width: 600px) and (max-width: 860px) {
+            .plot text { font-size: 11px; }
+        }
+
+        @media (max-width: 374px) {
+            .now { height: calc(3.9em + 24px); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .pop, .win, .hook, .ledger { transition: none !important; }
+        }
+            .feed .name .tag { display: inline-block; margin-left: 8px; padding: 0 6px; border: 1px solid #1A1A1A; color: #1A1A1A; font-size: 12px; line-height: 1.5; vertical-align: 1px; }
+        #about > p { margin-bottom: 0; }
+        .now.idle { visibility: hidden; }
+        /* Left column: one paragraph set solid, flush on both edges */
+        .story a { display: inline; width: auto; padding-block: 0 !important; }
+        .story p { text-align: justify; text-align-last: left; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 9 4 4; text-wrap: wrap; }
+        /* Short prose chapters read in the same voice as the scene captions */
+        .entry > p.hook { margin: 0; }
+        .entry { padding-bottom: 56px; }
+        #about { padding-bottom: 32px; }
+        /* A scene's drawing stays hidden until its stage is pinned, so no half-empty diagram peeks in from below */
+        .pinned .scene .frame, .pinned .scene .ledgers { opacity: clamp(0, calc(var(--p) * 100), 1); transition: opacity .3s ease; }
+        .entry > p.hook a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+        .after-books { margin: 24px 0 0; }
+        #writing > p.hook { margin-bottom: 32px; }
+        #contact > h2 { font-size: 14px; font-weight: 400; line-height: 1.5; margin-bottom: 8px; color: #595959; }
+        .pinned .stage { top: var(--line); }
+        /* White page, as on the main site */
+        :root { --silver: #FFFFFF; }
+        body::before { background: #FFFFFF; }
+        .plot .node, .plot .stop { fill: #FFFFFF; }
+        /* One step smaller type throughout */
+        .story p { font-size: 1.125em; }
+        .feed { font-size: clamp(15px, 1.1vw, 17px); }
+        .hook, .pulls blockquote { font-size: clamp(18px, 1.35vw, 21px); }
+        .feed .name, #contact > h2 { font-size: 13px; }
+        .bk .t { font-size: 15px; }
+        .au, .bk blockquote { font-size: 13px; }
+        .bk cite { font-size: 12px; }
+        .feed .name .tag { font-size: 11px; }
+        @media (max-width: 860px) { .feed { font-size: 16px; } }
+        @media (max-width: 860px) { .story { padding-bottom: 8px; } .feed { padding-top: 16px; } .now { position: fixed; left: 0; right: 0; margin: 0; } }
+    
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
 
         .container {
             min-height: calc(100vh - 40px);
@@ -369,70 +775,148 @@
                 font-size: 1.6em;
             }
         }
+    
+        /* ---- single column: the live page on top, the story below ---- */
+        .layout { display: flex; flex-direction: column; max-width: 650px; margin: 0 auto; padding: 20px; column-gap: 0; }
+        .feed { max-width: none; padding-top: 0; font-size: inherit; }
+        .feed > h2.part { font-size: 1.4em; font-weight: 500; margin: 0 0 20px; }
+        .feed > h2.part { margin-top: 30px; }
+        .feed { padding-top: 0; }
+        .pinned .scene .frame, .pinned .scene .ledgers { opacity: 1; }
+        .pinned .scene .ledgers { opacity: clamp(0, calc((var(--p) - .5) * 100), 1); }
+        .intro { display: flex; flex-direction: column; }
+        .intro h1 { font-size: 1.8em; margin-bottom: 30px; font-weight: 500; }
+        .intro p { margin-bottom: 10px; }
+        .js .static-part { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .6s cubic-bezier(.2,.7,.2,1), opacity .3s ease; }
+        .js .static-part > div { min-height: 0; overflow: hidden; }
+        .js .opened .static-part { grid-template-rows: 0fr; opacity: 0; }
+        .static-part h2 { font-size: 1.4em; font-weight: 500; margin: 30px 0 20px; }
+        .static-part h2:first-child { margin-top: 20px; }
+        .static-part .book-list:last-child { margin-bottom: 0; }
+        .static-part .book-list li:last-child { margin-bottom: 0; }
+        .static-part .work-line a { white-space: normal; }
+        .js #about:not(.opened) .contact-block > h2 { margin-top: 30px; }
+        .js .reveal { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .8s cubic-bezier(.2,.7,.2,1), opacity .6s ease .2s; }
+        .js .reveal > .feed { min-height: 0; overflow: hidden; position: relative; }
+        .js .static-part > div { position: relative; }
+        .js .reveal.open { grid-template-rows: 1fr; opacity: 1; }
+        .js .reveal.done { display: block; }
+        .js .reveal.done > .feed { overflow: visible; }
+        @media (prefers-reduced-motion: reduce) { .js .reveal { transition: none; } }
+        .contact-block > h2 { font-size: 1.4em; font-weight: 500; margin: 30px 0 20px; }
+        .feed > h2.part:first-child { margin-top: 30px; }
+        .cue a { color: inherit; }
+        .cue { scroll-margin-top: 20px; }
+        .cue a:hover { text-decoration: none; }
+        .cue span { color: #999; margin-left: 4px; display: inline-block; animation: cue 2.4s ease-in-out infinite; }
+        @keyframes cue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+        @media (prefers-reduced-motion: reduce) { .cue span { animation: none; } }
+        .hook, .pulls blockquote { font-size: clamp(16px, 1.15vw, 18px); line-height: 1.4; }
+        .entry { padding-bottom: 48px; }
+        .entry > p { max-width: none; }
+        .also { margin: -16px 0 0; }
+        .shelf { font-size: 1.2em; font-weight: 500; color: #666; margin: 0 0 16px; }
+        #fiction .books { border-top: 0; padding-top: 0; }
+        #writing .name { margin-top: 16px; }
+        .entry:last-of-type { min-height: 0; padding-bottom: 0; }
+        .paper { display: grid; align-items: center; }
+        .paper > * { grid-area: 1 / 1; }
+        .paper-shot { display: block; width: 100%; height: auto; border: 1px solid #eee; opacity: calc(1 - clamp(0, calc((var(--p) - .26) / .06), 1)); }
+        .paper blockquote { font-size: clamp(16px, 1.15vw, 18px); line-height: 1.45; margin: 0; align-self: start; padding-top: 8px; }
+        html:not(.pinned) .paper { display: block; }
+        html:not(.pinned) .paper > * { opacity: 1; margin-top: 16px; }
+        @media (max-height: 700px) { .pinned .bookscene .stage { top: 8px; } .bookscene .books { row-gap: 12px; } }
+        .essay h2.part { font-size: 1.4em; font-weight: 500; margin: 30px 0 20px; }
+        .essay .lead-line { margin-bottom: 16px; }
+        .pinned .essay .stage { display: block; }
+        #writing .name { margin-top: 0; }
+        .pinned .essay .paper { width: min(100%, calc((100svh - 300px) * 1.7778)); }
+        .bookscene .bk { grid-template-columns: 56px minmax(0, 1fr); }
+        .bookscene .books { gap: 20px 32px; margin: 0; }
+        .bookscene h2.part { font-size: 1.4em; font-weight: 500; margin: 30px 0 20px; }
+        .bookscene .stage > p { margin-bottom: 16px; }
+        .pinned .bookscene .stage { display: block; }
+        .pinned .bookscene .shelves { display: grid; }
+        .pinned .bookscene .shelves > * { grid-area: 1 / 1; align-self: start; }
+        html:not(.pinned) .bookscene .shelf-set { opacity: 1; }
+        html:not(.pinned) .bookscene .shelf-set + .shelf-set { margin-top: 32px; }
+        /* One text size for every sentence in the story: the live page's body size */
+        .hook, .pulls blockquote, .paper blockquote, .feed p, .essay .lead-line { font-size: 1em; line-height: 1.3; }
+        .pinned .scene .hook { margin-bottom: 20px; }
+        .excerpt { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: start; margin: 16px 0 0; }
+        .excerpt img { display: block; width: 100%; height: auto; }
+        .excerpt h3.name { font-size: 1em; font-weight: 400; color: inherit; margin: 0 0 8px; }
+        .excerpt blockquote { margin: 0; }
+        @media (max-width: 600px) { .excerpt { grid-template-columns: 1fr; gap: 12px; } .excerpt img { max-width: 260px; } }
+        #writing h2.part { font-size: 1.4em; font-weight: 500; margin: 30px 0 20px; }
+        .pinned .essay .stage { display: block; }
+        .feed .name { color: inherit; margin-top: 0; }
+        /* While the product scenes play, the "Selected Work" heading stays pinned above them */
+        .works-head { position: sticky; top: 0; z-index: 3; background: #fff; padding: 20px 0 12px; margin: 10px 0 0 !important; }
+        .pinned .works .stage { top: 68px; }
+        .works .also { margin-top: 0; padding-bottom: 8px; }
+        footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid #eee; color: #666; font-size: 13px; }
+        @media (max-width: 600px) { body { padding: 0; } .layout { padding: 15px; } .intro h1 { font-size: 1.6em; } }
+        @media (max-width: 860px) { #daas .plot > g { transform: translate(16px, -24px); } }
+        #writing { padding-bottom: 0; }
+        .pulls blockquote:last-child { margin-bottom: 0; }
+        #about { padding-bottom: 0; }
+        .feed .name { font-size: 1em; }
+        .hook, .pulls blockquote { max-width: none; }
     </style>
 </head>
 <body>
-    <div class="container">
+    <div class="layout container">
         <header>
             <nav>
                 <ul>
                     <li><a href="#about" class="nav-link active">About me</a></li>
-                    <li><a href="#picks" class="nav-link">My Picks</a></li>
                     <li><a href="#linktree" class="nav-link">LinkTree</a></li>
                 </ul>
             </nav>
         </header>
 
         <main>
-            <!-- About Section -->
             <section id="about" class="section active">
+                <div class="intro">
                 <h1>Pavel Fabrikantov</h1>
-                <p>Hi, I'm Pavel Fabrikantov, SVP of Product and Technology at <a href="https://www.semrush.com" target="_blank">Semrush</a>, now part of Adobe.</p>
+                <p>Hi, I'm Pavel Fabrikantov, SVP of Product and Technology at <a href="https://www.semrush.com" target="_blank" rel="noopener">Semrush</a>, now part of Adobe.</p>
                 <p>I run Semrush's AI and data portfolio. Among other products and businesses: built Semrush Local into a $6M+ ARR business unit, launched the company's first GEO product, created the DaaS business, and scaled the portfolio to $200M+ ARR. Along the way, Semrush went from private, through a 2021 NYSE listing, to a $1.9B acquisition by Adobe in 2026.</p>
                 <p>Before that: multiple SaaS startups, enterprise consulting for banks. Background in fuzzy logic research (PhD ABD), engineering, and economics.</p>
-                <p>Building <a href="https://solohq.ai/" target="_blank">SoloHQ AI</a>, the company map that lets agents run an SMB autonomously.</p>
-                
+                <p>Building <a href="https://solohq.ai/" target="_blank" rel="noopener">SoloHQ AI</a>, the company map that lets agents run an SMB autonomously.</p>
+                </div>
+                <div class="static-part"><div>
                 <h2>Selected Work</h2>
-                <p class="work-line"><a href="https://solohq.ai/" target="_blank">SoloHQ AI</a><span class="sep">|</span><a href="https://www.semrush.com/lp/semrush-one/en/" target="_blank">Semrush One</a><span class="sep">|</span><a href="https://www.semrush.com/apps/local-seo/" target="_blank">Semrush Local</a><span class="sep">|</span><a href="https://www.semrush.com/apps/semrush-traffic-and-market/" target="_blank">Semrush Trends</a><span class="sep">|</span><a href="https://agencies.semrush.com/" target="_blank">Semrush Agency</a></p>
+                <p class="work-line"><a href="https://solohq.ai/" target="_blank" rel="noopener">SoloHQ AI</a><span class="sep">|</span><a href="https://www.semrush.com/lp/semrush-one/en/" target="_blank" rel="noopener">Semrush One</a><span class="sep">|</span><a href="https://www.semrush.com/apps/local-seo/" target="_blank" rel="noopener">Semrush Local</a><span class="sep">|</span><a href="https://www.semrush.com/apps/semrush-traffic-and-market/" target="_blank" rel="noopener">Semrush Trends</a><span class="sep">|</span><a href="https://agencies.semrush.com/" target="_blank" rel="noopener">Semrush Agency</a></p>
 
                 <h2>Writing</h2>
-                <p>I write a small <a href="https://pfabrikantov.substack.com/" target="_blank">newsletter</a> with essays and notes on books, places, and memory.</p>
+                <p>I write a small <a href="https://pfabrikantov.substack.com/" target="_blank" rel="noopener">newsletter</a> with essays and notes on books, places, and memory.</p>
                 <ul class="book-list">
-                    <li><a href="https://pfabrikantov.substack.com/p/on-reading-sebald" target="_blank">On Reading Sebald</a></li>
+                    <li><a href="https://pfabrikantov.substack.com/p/on-reading-sebald" target="_blank" rel="noopener">On Reading Sebald</a></li>
                 </ul>
-
-                <h2 id="contact">Contact</h2>
-                <p class="contact-info">LinkedIn: <a href="https://www.linkedin.com/in/fabrikantov/" target="_blank">link</a></p>
-                <p class="contact-info">X/Twitter: <a href="https://x.com/p_fabrikantov" target="_blank">link</a></p>
-                <p class="contact-info">Email: fabrikantov dot x at gmail dot com</p>
-
-            </section>
-
-            <!-- Picks Section -->
-            <section id="picks" class="section">
-                <p>Reading's my thing, you can find my full list on <a href="https://www.goodreads.com/user/show/79385362-pavel" target="_blank">Goodreads</a> – here are my top picks:</p>
-                
-                <h2>Books: Non-Fiction</h2>
-                <ul class="book-list">
-                    <li><a href="https://www.goodreads.com/book/show/7963746-profit-from-the-core" target="_blank">Profit from the Core</a></li>
-                    <li><a href="https://www.goodreads.com/book/show/61871752-mixed-signals" target="_blank">Mixed Signals: How Incentives Really Work</a></li>
-                    <li><a href="https://www.goodreads.com/book/show/944652.Poor_Charlie_s_Almanack" target="_blank">Poor Charlie's Almanack</a></li>
-                    <li><a href="https://www.goodreads.com/book/show/22456.The_Origin_of_Wealth" target="_blank">The Origin of Wealth</a></li>
-                    <li><a href="https://www.goodreads.com/book/show/106728.The_Timeless_Way_of_Building" target="_blank">The Timeless Way of Building</a></li>
-                </ul>
-
-                <h2>Books: Fiction</h2>
-                <ul class="book-list">
-                    <li><a href="https://www.goodreads.com/book/show/88442.Austerlitz" target="_blank">Austerlitz</a></li>
-                    <li><a href="https://www.goodreads.com/book/show/25334576-grief-is-the-thing-with-feathers" target="_blank">Grief Is the Thing with Feathers</a></li>
-                    <li><a href="https://www.goodreads.com/book/show/394535.Blood_Meridian_or_the_Evening_Redness_in_the_West" target="_blank">Blood Meridian</a></li>
-                    <li><a href="https://www.goodreads.com/book/show/1332719.Zettel" target="_blank">Zettel</a></li>
-                    <li><a href="https://www.goodreads.com/book/show/4009.Nine_Stories" target="_blank">Nine Stories</a></li>
-                    <li><a href="https://www.goodreads.com/book/show/51506.Wittgenstein_s_Mistress" target="_blank">Wittgenstein's Mistress</a></li>
-                    <li><a href="https://www.goodreads.com/book/show/446542.Molloy" target="_blank">Molloy</a></li>
-                    <li><a href="https://www.goodreads.com/book/show/31705497-good-country-people" target="_blank">Good Country People</a></li>
-                </ul>
-
+                </div></div>
+                <div class="reveal"><div class="feed" id="feed">
+<div class="works"><h2 class="part works-head" id="work">Selected Work</h2>
+<section class="entry" id="local" aria-label="Semrush Local">
+<section class="scene" style="--run:130" data-steps=".2,.7"><div class="stage"><h3 class="name"><a href="https://www.semrush.com/features/local-seo/" target="_blank" rel="noopener">Semrush Local <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a></h3><p class="hook" style="--o:1">A customer two streets away searches “roofer near me” and doesn’t see the shop.</p><p class="hook" style="--o:3">Semrush Local shows where a business ranks on the map and keeps its listings accurate.</p><p class="hook" style="--o:5">In two years it grew from one tool into a business unit.</p><div class="frame shot" style="--wipe-a:0.46;--wipe-b:0.66"><svg class="plot" viewBox="0 0 480 270" role="img" aria-label="A map around a shop with 34 search points. At first the shop shows up in the top 3 only at the 8 points next to it, later at 24 of 34."><g transform="translate(0,-30)"><path class="street" d="M222 54V216"/><path class="street" d="M258 54V216"/><path class="street" d="M294 54V216"/><path class="street" d="M330 54V216"/><path class="street" d="M366 54V216"/><path class="street" d="M402 54V216"/><path class="street" d="M438 54V216"/><path class="street" d="M210 63H450"/><path class="street" d="M210 99H450"/><path class="street" d="M210 135H450"/><path class="street" d="M210 171H450"/><path class="street" d="M210 207H450"/><circle class="ln pop" cx="222" cy="63" r="7" style="--at:0.05"/><circle class="ln pop" cx="222" cy="99" r="7" style="--at:0.04"/><circle class="ln pop" cx="222" cy="135" r="7" style="--at:0.03"/><circle class="ln pop" cx="222" cy="171" r="7" style="--at:0.04"/><circle class="ln pop" cx="222" cy="207" r="7" style="--at:0.05"/><circle class="ln pop" cx="258" cy="63" r="7" style="--at:0.04"/><circle class="dot pop" cx="258" cy="63" r="7" style="--at:0.270"/><circle class="ln pop" cx="258" cy="99" r="7" style="--at:0.03"/><circle class="dot pop" cx="258" cy="99" r="7" style="--at:0.265"/><circle class="ln pop" cx="258" cy="135" r="7" style="--at:0.02"/><circle class="dot pop" cx="258" cy="135" r="7" style="--at:0.260"/><circle class="ln pop" cx="258" cy="171" r="7" style="--at:0.03"/><circle class="dot pop" cx="258" cy="171" r="7" style="--at:0.265"/><circle class="ln pop" cx="258" cy="207" r="7" style="--at:0.04"/><circle class="dot pop" cx="258" cy="207" r="7" style="--at:0.270"/><circle class="ln pop" cx="294" cy="63" r="7" style="--at:0.03"/><circle class="dot pop" cx="294" cy="63" r="7" style="--at:0.265"/><circle class="ln pop" cx="294" cy="99" r="7" style="--at:0.02"/><circle class="dot pop" cx="294" cy="99" r="7" style="--at:.1"/><circle class="ln pop" cx="294" cy="135" r="7" style="--at:0.01"/><circle class="dot pop" cx="294" cy="135" r="7" style="--at:.1"/><circle class="ln pop" cx="294" cy="171" r="7" style="--at:0.02"/><circle class="dot pop" cx="294" cy="171" r="7" style="--at:.1"/><circle class="ln pop" cx="294" cy="207" r="7" style="--at:0.03"/><circle class="dot pop" cx="294" cy="207" r="7" style="--at:0.265"/><circle class="ln pop" cx="330" cy="63" r="7" style="--at:0.02"/><circle class="dot pop" cx="330" cy="63" r="7" style="--at:0.260"/><circle class="ln pop" cx="330" cy="99" r="7" style="--at:0.01"/><circle class="dot pop" cx="330" cy="99" r="7" style="--at:.1"/><circle class="ln pop" cx="330" cy="171" r="7" style="--at:0.01"/><circle class="dot pop" cx="330" cy="171" r="7" style="--at:.1"/><circle class="ln pop" cx="330" cy="207" r="7" style="--at:0.02"/><circle class="dot pop" cx="330" cy="207" r="7" style="--at:0.260"/><circle class="ln pop" cx="366" cy="63" r="7" style="--at:0.03"/><circle class="dot pop" cx="366" cy="63" r="7" style="--at:0.265"/><circle class="ln pop" cx="366" cy="99" r="7" style="--at:0.02"/><circle class="dot pop" cx="366" cy="99" r="7" style="--at:.1"/><circle class="ln pop" cx="366" cy="135" r="7" style="--at:0.01"/><circle class="dot pop" cx="366" cy="135" r="7" style="--at:.1"/><circle class="ln pop" cx="366" cy="171" r="7" style="--at:0.02"/><circle class="dot pop" cx="366" cy="171" r="7" style="--at:.1"/><circle class="ln pop" cx="366" cy="207" r="7" style="--at:0.03"/><circle class="dot pop" cx="366" cy="207" r="7" style="--at:0.265"/><circle class="ln pop" cx="402" cy="63" r="7" style="--at:0.04"/><circle class="dot pop" cx="402" cy="63" r="7" style="--at:0.270"/><circle class="ln pop" cx="402" cy="99" r="7" style="--at:0.03"/><circle class="dot pop" cx="402" cy="99" r="7" style="--at:0.265"/><circle class="ln pop" cx="402" cy="135" r="7" style="--at:0.02"/><circle class="dot pop" cx="402" cy="135" r="7" style="--at:0.260"/><circle class="ln pop" cx="402" cy="171" r="7" style="--at:0.03"/><circle class="dot pop" cx="402" cy="171" r="7" style="--at:0.265"/><circle class="ln pop" cx="402" cy="207" r="7" style="--at:0.04"/><circle class="dot pop" cx="402" cy="207" r="7" style="--at:0.270"/><circle class="ln pop" cx="438" cy="63" r="7" style="--at:0.05"/><circle class="ln pop" cx="438" cy="99" r="7" style="--at:0.04"/><circle class="ln pop" cx="438" cy="135" r="7" style="--at:0.03"/><circle class="ln pop" cx="438" cy="171" r="7" style="--at:0.04"/><circle class="ln pop" cx="438" cy="207" r="7" style="--at:0.05"/><rect class="red" x="324" y="129" width="12" height="12"/><text class="pop" x="8" y="72" text-anchor="start" style="--at:0.02">search:</text><text class="pop" x="8" y="92" text-anchor="start" style="--at:0.02">“roofer near me”</text><rect class="red" x="8" y="131" width="10" height="10"/><text x="26" y="140">the shop</text><circle class="dot" cx="13" cy="162" r="6"/><text x="26" y="166">in the top 3</text><circle class="ln" cx="13" cy="188" r="6"/><text x="26" y="192">not found</text><text class="win" x="210" y="252" text-anchor="start" style="--at:0.1;--until:0.27">found at 8 of 34 points</text><text class="pop" x="210" y="252" text-anchor="start" style="--at:0.27">found at 24 of 34 points</text></g></svg><img decoding="async" src="img/local.jpg" width="1440" height="810" alt="Semrush Local product page" loading="lazy"><i class="wipe"></i></div><div class="ledgers"><div class="ledger" style="--at:0.740"><span>Semrush Local, in two years</span><i></i><b>$6M+ ARR</b></div></div></div></section>
+</section>
+<section class="entry" id="daas" aria-label="DaaS business">
+<section class="scene" style="--run:110" data-steps=".24"><div class="stage"><h3 class="name"><a href="https://enterprise.semrush.com/data/" target="_blank" rel="noopener">Semrush Data <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a></h3><p class="hook" style="--o:1">Companies wanted Semrush data inside their own systems.</p><p class="hook" style="--o:3">So we built Semrush Data: the data itself, for AI models, market intelligence and finance.</p><div class="frame shot" style="--wipe-a:0.5;--wipe-b:0.68"><svg class="plot" viewBox="0 0 480 270" role="img" aria-label="Device panel, backlink and keyword data flow into Semrush Data, which goes out through an API, MCP and Snowflake to AI models, market intelligence and finance teams."><text class="pop" x="128" y="79" text-anchor="end" style="--at:-1">200M devices</text><path class="ln draw " pathLength="1" d="M134 75H188" style="--from:0.02;--to:0.12"/><rect class="red cur win" x="134" y="72" width="6" height="6" style="--from:.2;--to:.28;--dx:48px;--at:.2;--until:.29"/><text class="pop" x="128" y="139" text-anchor="end" style="--at:-1">43T backlinks</text><path class="ln draw " pathLength="1" d="M134 135H188" style="--from:0.02;--to:0.12"/><rect class="red cur win" x="134" y="132" width="6" height="6" style="--from:.2;--to:.28;--dx:48px;--at:.2;--until:.29"/><text class="pop" x="128" y="199" text-anchor="end" style="--at:-1">29B keywords</text><path class="ln draw " pathLength="1" d="M134 195H188" style="--from:0.02;--to:0.12"/><rect class="red cur win" x="134" y="192" width="6" height="6" style="--from:.2;--to:.28;--dx:48px;--at:.2;--until:.29"/><path class="ln draw " pathLength="1" d="M188 55H292V215H188Z" style="--from:0.12;--to:0.2"/><text class="pop" x="240" y="131" text-anchor="middle" style="--at:0.18">Semrush</text><text class="pop" x="240" y="147" text-anchor="middle" style="--at:0.18">Data</text><path class="ln draw " pathLength="1" d="M292 75H350" style="--from:0.22;--to:0.3"/><text class="pop" x="356" y="79" text-anchor="start" style="--at:0.3">AI models</text><rect class="red cur pop" x="292" y="72" width="6" height="6" style="--from:.32;--to:.46;--dx:52px;--at:.31"/><path class="ln draw " pathLength="1" d="M292 135H350" style="--from:0.22;--to:0.3"/><text class="pop" x="356" y="139" text-anchor="start" style="--at:0.3">market intel</text><rect class="red cur pop" x="292" y="132" width="6" height="6" style="--from:.32;--to:.46;--dx:52px;--at:.31"/><path class="ln draw " pathLength="1" d="M292 195H350" style="--from:0.22;--to:0.3"/><text class="pop" x="356" y="199" text-anchor="start" style="--at:0.3">finance</text><rect class="red cur pop" x="292" y="192" width="6" height="6" style="--from:.32;--to:.46;--dx:52px;--at:.31"/><text class="pop" x="240" y="240" text-anchor="middle" style="--at:0.36">API · MCP · Snowflake</text></svg><img decoding="async" src="img/data.jpg" width="1440" height="810" alt="Semrush Data page: the complete data layer for building and decision-making" loading="lazy"><i class="wipe"></i></div><div class="ledgers"><div class="ledger" style="--at:0.740"><span>Delivered through</span><i></i><b>API · MCP · Snowflake · BigQuery</b></div></div></div></section>
+</section>
+<section class="entry" id="one" aria-label="Semrush One">
+<section class="scene" style="--run:180" data-steps=".37,.68"><div class="stage"><h3 class="name"><a href="https://www.semrush.com/lp/semrush-one/en/" target="_blank" rel="noopener">Semrush One <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a></h3><p class="hook" style="--o:1">Buyers started asking ChatGPT what to buy. Brands couldn’t see what it answered.</p><p class="hook" style="--o:3">We built the company’s first GEO product, which tracks how AI answers mention a brand. It grew into Semrush One.</p><p class="hook" style="--o:5">Launched globally from the main stage at Semrush Spotlight, it became the fastest-growing product in company history.</p><div class="frame shot" style="--wipe-a:0.52;--wipe-b:0.68"><svg class="plot" viewBox="0 0 480 270" role="img" aria-label="The same question asked in Google and in ChatGPT. The brand ranks third in Google and is not mentioned in ChatGPT. Semrush One shows both."><text class="pop" x="240" y="18" text-anchor="middle" style="--at:0.0">which crm for a small team?</text><path class="ln draw " pathLength="1" d="M240 26V36H120V46" style="--from:0.03;--to:0.08"/><path class="ln draw " pathLength="1" d="M240 36H360V46" style="--from:0.03;--to:0.08"/><path class="ln draw " pathLength="1" d="M8 46H232V186H8Z" style="--from:0.07;--to:0.12"/><text class="pop" x="30" y="70" text-anchor="start" style="--at:0.1">Google</text><text class="pop" x="30" y="98" text-anchor="start" style="--at:0.12">1 Brand A</text><text class="pop" x="30" y="122" text-anchor="start" style="--at:0.135">2 Brand B</text><text class="pop" x="30" y="146" text-anchor="start" style="--at:0.15">3 You</text><rect class="red pop" x="15.0" y="167.0" width="8" height="8" style="--at:0.19"/><text class="pop" x="30" y="176" text-anchor="start" style="--at:0.19">you: #3</text><path class="ln draw " pathLength="1" d="M248 46H472V186H248Z" style="--from:0.21;--to:0.26"/><text class="pop" x="270" y="70" text-anchor="start" style="--at:0.24">ChatGPT</text><text class="pop" x="270" y="98" text-anchor="start" style="--at:0.26">Most small teams</text><text class="pop" x="270" y="122" text-anchor="start" style="--at:0.275">pick Brand A or</text><text class="pop" x="270" y="146" text-anchor="start" style="--at:0.29000000000000004">Brand C.</text><text class="pop" x="270" y="176" text-anchor="start" style="--at:0.32">you: not mentioned</text><rect class="red pop" x="255.0" y="167.0" width="8" height="8" style="--at:0.33"/><path class="ln draw " pathLength="1" d="M120 192V204H360V192" style="--from:0.37;--to:0.42"/><text class="pop" x="240" y="234" text-anchor="middle" style="--at:0.41">Semrush One shows both</text></svg><img decoding="async" src="img/one.jpg" width="1440" height="810" alt="Semrush One landing page" loading="lazy"><i class="wipe"></i></div><div class="ledgers"><div class="ledger" style="--at:0.720"><span>First 30 days</span><i></i><b>multi-$M ARR</b></div><div class="ledger" style="--at:0.760"><span>Company-wide AI product ARR, 2025</span><i></i><b>$4M → $38M+</b></div><div class="ledger" style="--at:0.800"><span>Global Search Awards 2026</span><i></i><b>Best Software Innovation</b></div><div class="ledger" style="--at:0.840"><span>Digiday Technology Awards 2026</span><i></i><b>Best SEO Platform</b></div></div></div></section>
+</section>
+<section class="entry" id="building" aria-label="SoloHQ AI">
+<section class="scene" style="--run:130" data-steps=".22,.36"><div class="stage"><h3 class="name"><a href="https://solohq.ai/" target="_blank" rel="noopener">SoloHQ AI <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a> <span class="tag">current side project</span></h3><p class="hook" style="--o:1">Without a map, agents stall: they don’t know who owns what or whom to ask.</p><p class="hook" style="--o:3">SoloHQ AI is the map a company’s agents and people work from.</p><p class="hook" style="--o:5">With the map in place, agents do the work and the business runs almost on its own.</p><div class="frame shot" style="--wipe-a:0.6;--wipe-b:0.78"><svg class="plot" viewBox="0 0 480 270" role="img" aria-label="Nine parts of a company. Without a map, agents stop with questions. Once the map connects the parts, the agents move through the work."><g transform="translate(0,-16)"><rect class="node" x="18" y="66" width="104" height="28"/><text x="70" y="85" text-anchor="middle">sales</text><rect class="node" x="188" y="66" width="104" height="28"/><text x="240" y="85" text-anchor="middle">CRM</text><rect class="node" x="358" y="66" width="104" height="28"/><text x="410" y="85" text-anchor="middle">billing</text><rect class="node" x="18" y="126" width="104" height="28"/><text x="70" y="145" text-anchor="middle">support</text><rect class="node" x="188" y="126" width="104" height="28"/><text x="240" y="145" text-anchor="middle">docs</text><rect class="node" x="358" y="126" width="104" height="28"/><text x="410" y="145" text-anchor="middle">finance</text><rect class="node" x="18" y="186" width="104" height="28"/><text x="70" y="205" text-anchor="middle">orders</text><rect class="node" x="188" y="186" width="104" height="28"/><text x="240" y="205" text-anchor="middle">stock</text><rect class="node" x="358" y="186" width="104" height="28"/><text x="410" y="205" text-anchor="middle">shipping</text><path class="ln draw " pathLength="1" d="M122 80H188" style="--from:0.2;--to:0.27"/><path class="ln draw " pathLength="1" d="M292 80H358" style="--from:0.2;--to:0.27"/><path class="ln draw " pathLength="1" d="M122 140H188" style="--from:0.2;--to:0.27"/><path class="ln draw " pathLength="1" d="M292 140H358" style="--from:0.2;--to:0.27"/><path class="ln draw " pathLength="1" d="M122 200H188" style="--from:0.2;--to:0.27"/><path class="ln draw " pathLength="1" d="M292 200H358" style="--from:0.2;--to:0.27"/><path class="ln draw " pathLength="1" d="M70 94V126" style="--from:0.24;--to:0.3"/><path class="ln draw " pathLength="1" d="M240 94V126" style="--from:0.24;--to:0.3"/><path class="ln draw " pathLength="1" d="M240 154V186" style="--from:0.24;--to:0.3"/><path class="ln draw " pathLength="1" d="M410 154V186" style="--from:0.24;--to:0.3"/><text class="pop" x="18" y="34" text-anchor="start" style="--at:0.26">the company map</text><rect class="red" x="18" y="248" width="10" height="10"/><text x="36" y="257">an agent</text><rect class="red win" x="144" y="106" width="12" height="12" style="--at:-1;--until:.3"/><text class="win" x="162" y="117" text-anchor="start" style="--at:-1;--until:0.3">?</text><rect class="red win" x="324" y="166" width="12" height="12" style="--at:-1;--until:.3"/><text class="win" x="342" y="177" text-anchor="start" style="--at:-1;--until:0.3">?</text><rect class="red win" x="134" y="220" width="12" height="12" style="--at:-1;--until:.3"/><text class="win" x="152" y="231" text-anchor="start" style="--at:-1;--until:0.3">?</text><rect class="red win" x="446" y="106" width="12" height="12" style="--at:-1;--until:.3"/><text class="win" x="464" y="117" text-anchor="start" style="--at:-1;--until:0.3">?</text><g class="cur" style="--from:.3;--to:.42;--dx:46px"><rect class="red pop" x="122" y="74" width="12" height="12" style="--at:.3"/></g><g class="cur" style="--from:.3;--to:.42;--dx:46px"><rect class="red pop" x="292" y="134" width="12" height="12" style="--at:.3"/></g><g class="cur" style="--from:.3;--to:.42;--dx:46px"><rect class="red pop" x="122" y="194" width="12" height="12" style="--at:.3"/></g><g class="cur" style="--from:.3;--to:.42;--dx:46px"><rect class="red pop" x="292" y="74" width="12" height="12" style="--at:.3"/></g></g></svg><img decoding="async" src="img/solohq.jpg" width="1440" height="810" alt="SoloHQ AI homepage" loading="lazy"><i class="wipe"></i></div></div></section>
+</section>
+<p class="work-line also">Also: <a href="https://www.semrush.com/apps/semrush-traffic-and-market/" target="_blank" rel="noopener">Semrush Trends</a><span class="sep">|</span><a href="https://agencies.semrush.com/" target="_blank" rel="noopener">Semrush Agency</a></p>
+</div><section class="entry" id="writing" aria-label="Writing"><section class="scene essay" style="--run:120" data-steps=""><div class="stage"><h2 class="part">Writing</h2><p>I write a small <a href="https://pfabrikantov.substack.com/" target="_blank" rel="noopener">newsletter</a> with essays and notes on books, places, and memory.</p><figure class="excerpt"><a class="excerpt-photo" href="https://pfabrikantov.substack.com/p/on-reading-sebald" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img decoding="async" src="img/sebald-ferry.jpg" width="760" height="760" alt="" loading="lazy"></a><figcaption><h3 class="name"><a href="https://pfabrikantov.substack.com/p/on-reading-sebald" target="_blank" rel="noopener">On Reading Sebald <span aria-hidden="true">↗</span><span class="sr"> (opens in a new tab)</span></a></h3><blockquote><span class="pop" style="--at:0.200">“Sebald is like the sky in Hong Kong.</span> <span class="pop" style="--at:0.350">You see the pale and delicate reflection of the pink sunset on the tops of those skyscrapers,</span> <span class="pop" style="--at:0.500">you try to slip through the streets to catch at least one place where the sky touches the ground,</span> <span class="pop" style="--at:0.650">but you never make it in time.”</span></blockquote></figcaption></figure></div></section></section>
+<section class="entry" id="books" aria-label="Books"><section class="scene bookscene" style="--run:220" data-steps=""><div class="stage"><h2 class="part">Books</h2><p>Reading's my thing, you can find my full list on <a href="https://www.goodreads.com/user/show/79385362-pavel" target="_blank" rel="noopener">Goodreads</a> – here are my top picks:</p><div class="shelves"><div class="shelf-set win" style="--at:-1;--until:.51"><h3 class="shelf">Non-fiction</h3><ul class="books"><li class="bk pop" style="--at:0.160"><a class="cv" href="https://www.goodreads.com/book/show/7963746-profit-from-the-core" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img decoding="async" src="img/covers/profit-from-the-core.jpg" width="312" height="475" alt="" loading="lazy"></a><div><a class="t" href="https://www.goodreads.com/book/show/7963746-profit-from-the-core" target="_blank" rel="noopener">Profit from the Core</a><span class="au">Chris Zook with James Allen</span></div></li><li class="bk pop" style="--at:0.205"><a class="cv" href="https://www.goodreads.com/book/show/61871752-mixed-signals" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img decoding="async" src="img/covers/mixed-signals.jpg" width="342" height="520" alt="" loading="lazy"></a><div><a class="t" href="https://www.goodreads.com/book/show/61871752-mixed-signals" target="_blank" rel="noopener">Mixed Signals: How Incentives Really Work</a><span class="au">Uri Gneezy</span></div></li><li class="bk pop" style="--at:0.250"><a class="cv" href="https://www.goodreads.com/book/show/944652.Poor_Charlie_s_Almanack" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img decoding="async" src="img/covers/poor-charlies-almanack.jpg" width="318" height="368" alt="" loading="lazy"></a><div><a class="t" href="https://www.goodreads.com/book/show/944652.Poor_Charlie_s_Almanack" target="_blank" rel="noopener">Poor Charlie’s Almanack</a><span class="au">Charles T. Munger</span></div></li><li class="bk pop" style="--at:0.295"><a class="cv" href="https://www.goodreads.com/book/show/22456.The_Origin_of_Wealth" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img decoding="async" src="img/covers/origin-of-wealth.jpg" width="318" height="472" alt="" loading="lazy"></a><div><a class="t" href="https://www.goodreads.com/book/show/22456.The_Origin_of_Wealth" target="_blank" rel="noopener">The Origin of Wealth</a><span class="au">Eric D. Beinhocker</span></div></li><li class="bk pop" style="--at:0.340"><a class="cv" href="https://www.goodreads.com/book/show/106728.The_Timeless_Way_of_Building" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img decoding="async" src="img/covers/timeless-way.jpg" width="265" height="400" alt="" loading="lazy"></a><div><a class="t" href="https://www.goodreads.com/book/show/106728.The_Timeless_Way_of_Building" target="_blank" rel="noopener">The Timeless Way of Building</a><span class="au">Christopher Alexander</span><blockquote>“…his book had accidentally landed in my hands — The Timeless Way of Building — and I was already halfway through.”<cite>from On Reading Sebald</cite></blockquote></div></li></ul></div><div class="shelf-set pop" style="--at:.51"><h3 class="shelf">Fiction</h3><ul class="books"><li class="bk pop" style="--at:0.540"><a class="cv" href="https://www.goodreads.com/book/show/88442.Austerlitz" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img decoding="async" src="img/covers/austerlitz.jpg" width="338" height="520" alt="" loading="lazy"></a><div><a class="t" href="https://www.goodreads.com/book/show/88442.Austerlitz" target="_blank" rel="noopener">Austerlitz</a><span class="au">W. G. Sebald</span><blockquote>“After that you can move to Austerlitz, which — no more, no less — can change the world around you forever.”<cite>from On Reading Sebald</cite></blockquote></div></li><li class="bk pop" style="--at:0.583"><a class="cv" href="https://www.goodreads.com/book/show/25334576-grief-is-the-thing-with-feathers" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img decoding="async" src="img/covers/grief.jpg" width="325" height="502" alt="" loading="lazy"></a><div><a class="t" href="https://www.goodreads.com/book/show/25334576-grief-is-the-thing-with-feathers" target="_blank" rel="noopener">Grief Is the Thing with Feathers</a><span class="au">Max Porter</span></div></li><li class="bk pop" style="--at:0.626"><a class="cv" href="https://www.goodreads.com/book/show/394535.Blood_Meridian_or_the_Evening_Redness_in_the_West" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img decoding="async" src="img/covers/blood-meridian.jpg" width="337" height="520" alt="" loading="lazy"></a><div><a class="t" href="https://www.goodreads.com/book/show/394535.Blood_Meridian_or_the_Evening_Redness_in_the_West" target="_blank" rel="noopener">Blood Meridian</a><span class="au">Cormac McCarthy</span></div></li><li class="bk pop" style="--at:0.669"><a class="cv" href="https://www.goodreads.com/book/show/1332719.Zettel" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img decoding="async" src="img/covers/zettel.jpg" width="316" height="475" alt="" loading="lazy"></a><div><a class="t" href="https://www.goodreads.com/book/show/1332719.Zettel" target="_blank" rel="noopener">Zettel</a><span class="au">Ludwig Wittgenstein</span></div></li><li class="bk pop" style="--at:0.711"><a class="cv" href="https://www.goodreads.com/book/show/4009.Nine_Stories" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img decoding="async" src="img/covers/nine-stories.jpg" width="303" height="475" alt="" loading="lazy"></a><div><a class="t" href="https://www.goodreads.com/book/show/4009.Nine_Stories" target="_blank" rel="noopener">Nine Stories</a><span class="au">J. D. Salinger</span></div></li><li class="bk pop" style="--at:0.754"><a class="cv" href="https://www.goodreads.com/book/show/51506.Wittgenstein_s_Mistress" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img decoding="async" src="img/covers/wittgensteins-mistress.jpg" width="304" height="475" alt="" loading="lazy"></a><div><a class="t" href="https://www.goodreads.com/book/show/51506.Wittgenstein_s_Mistress" target="_blank" rel="noopener">Wittgenstein’s Mistress</a><span class="au">David Markson</span></div></li><li class="bk pop" style="--at:0.797"><a class="cv" href="https://www.goodreads.com/book/show/446542.Molloy" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img decoding="async" src="img/covers/molloy.jpg" width="318" height="474" alt="" loading="lazy"></a><div><a class="t" href="https://www.goodreads.com/book/show/446542.Molloy" target="_blank" rel="noopener">Molloy</a><span class="au">Samuel Beckett</span></div></li><li class="bk pop" style="--at:0.840"><a class="cv" href="https://www.goodreads.com/book/show/31705497-good-country-people" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img decoding="async" src="img/covers/good-country-people.jpg" width="389" height="520" alt="" loading="lazy"></a><div><a class="t" href="https://www.goodreads.com/book/show/31705497-good-country-people" target="_blank" rel="noopener">Good Country People</a><span class="au">Flannery O’Connor</span></div></li></ul></div></div></div></section></section>
+</div></div>
+                <div class="contact-block"><h2 id="contact">Contact</h2>
+                <p class="contact-info">LinkedIn: <a href="https://www.linkedin.com/in/fabrikantov/" target="_blank" rel="noopener">link</a></p>
+                <p class="contact-info">X/Twitter: <a href="https://x.com/p_fabrikantov" target="_blank" rel="noopener">link</a></p>
+                <p class="contact-info">Email: fabrikantov dot x at gmail dot com</p></div>
             </section>
 
             <!-- LinkTree Section -->
@@ -442,28 +926,23 @@
                     <p class="linktree-bio">SVP of Product and Technology at Semrush, now part of Adobe</p>
 
                     <div class="linktree-links">
-                        <a href="https://solohq.ai/" target="_blank" class="linktree-btn">
+                        <a href="https://solohq.ai/" target="_blank" rel="noopener" class="linktree-btn">
                             <span class="linktree-title">SoloHQ AI</span>
                             <span class="linktree-desc">The company map to run an SMB autonomously</span>
                         </a>
-                        <a href="https://www.intentional.to/" target="_blank" class="linktree-btn">
-                            <span class="linktree-title">Intentional</span>
-                            <span class="linktree-desc">Predictive CapEx Intelligence</span>
-                        </a>
-                        <a href="https://pfabrikantov.substack.com/p/on-reading-sebald" target="_blank" class="linktree-btn">
+                        <a href="https://pfabrikantov.substack.com/p/on-reading-sebald" target="_blank" rel="noopener" class="linktree-btn">
                             <span class="linktree-title">On Reading Sebald</span>
                             <span class="linktree-desc">Essay on memory, place, and W.G. Sebald</span>
                         </a>
-                        <a href="https://www.linkedin.com/in/fabrikantov/" target="_blank" class="linktree-btn">
+                        <a href="https://www.linkedin.com/in/fabrikantov/" target="_blank" rel="noopener" class="linktree-btn">
                             <span class="linktree-title">LinkedIn</span>
                         </a>
-                        <a href="https://x.com/p_fabrikantov" target="_blank" class="linktree-btn">
+                        <a href="https://x.com/p_fabrikantov" target="_blank" rel="noopener" class="linktree-btn">
                             <span class="linktree-title">X / Twitter</span>
                         </a>
                     </div>
                 </div>
             </section>
-
         </main>
 
         <footer>
@@ -471,9 +950,153 @@
         </footer>
     </div>
 
+<script>
+    (function () {
+        var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var feed = document.getElementById('feed'), root = document.documentElement;
+        var live = false, queued = 0;
+        var scenes = Array.prototype.map.call(document.querySelectorAll('.scene'), function (el) {
+            return {
+                el: el,
+                stage: el.querySelector('.stage'),
+                hooks: el.querySelectorAll('.hook'),
+                steps: (el.dataset.steps || '').split(',').filter(Boolean).map(Number),
+                flat: el.classList.contains('flat'),
+                p: -1, step: -1
+            };
+        });
+
+        function clamp(v) { return Math.max(0, Math.min(1, v)); }
+
+        function measure() {
+            var next = !reduced && matchMedia('(min-width: 861px)').matches && window.innerHeight >= 620;
+            if (next !== live) { live = next; root.classList.toggle('pinned', live); }
+            scenes.forEach(function (s) {
+                var r = s.el.getBoundingClientRect();
+                var fig = s.el.querySelector('.frame svg');
+                s.top = r.top + window.scrollY;
+                s.figTop = fig ? fig.getBoundingClientRect().top + window.scrollY : s.top;
+                s.h = r.height;
+                var entry = s.el.closest('.entry'), next = entry && entry.nextElementSibling;
+                s.line = entry ? parseFloat(getComputedStyle(entry).scrollMarginTop) || 0 : 0;
+                s.end = next ? next.getBoundingClientRect().top + window.scrollY : s.top + s.h;
+                s.pin = live ? parseFloat(getComputedStyle(s.stage).top) || 0 : 0;
+                s.run = Math.max(1, r.height - s.stage.offsetHeight);
+                s.p = -1;
+            });
+            paint();
+        }
+
+        var lastFrame = 0;
+        function paint(now) {
+            queued = 0;
+            now = now || performance.now();
+            var dt = Math.min(64, lastFrame ? now - lastFrame : 16), k = 1 - Math.exp(-dt / 90), again = false;
+            lastFrame = now;
+            var y = window.scrollY, vh = window.innerHeight;
+            scenes.forEach(function (s) {
+                var p;
+                // A jump from the story menu shows the finished scene; it resets once the scene is back below the screen.
+                if (s.el.dataset.done && y + vh < s.top && Date.now() - s.el.dataset.done > 2000) delete s.el.dataset.done;
+                if (reduced || s.el.dataset.done) p = 1;
+                else if (live && !s.flat) p = clamp(0.12 + 0.88 * (y + s.pin - s.top) / s.run);
+                else if (live) p = clamp((y + s.pin - s.top) / s.run);
+                // On phones a drawing that is already on the first screen is shown finished.
+                else p = s.figTop < vh ? 1 : clamp((y + Math.min(vh * 0.75, s.figTop) - s.figTop) / (vh * 0.45));
+                // Ease toward the scroll position so wheel notches glide instead of jump.
+                if (s.p < 0 || reduced) s.cur = p;
+                else {
+                    s.cur = s.cur + (p - s.cur) * k;
+                    if (Math.abs(p - s.cur) < 0.0008) s.cur = p; else again = true;
+                }
+                if (s.cur === s.shown) return;
+                s.shown = s.cur; s.p = p;
+                s.el.style.setProperty('--p', s.cur.toFixed(4));
+                p = s.cur;
+                var step = s.steps.filter(function (a) { return p >= a; }).length;
+                if (step !== s.step) {
+                    s.step = step;
+                    Array.prototype.forEach.call(s.hooks, function (h, i) { h.classList.toggle('on', i === step); });
+                }
+            });
+            if (window.__storySync) window.__storySync();
+            if (again) queued = requestAnimationFrame(paint); else lastFrame = 0;
+        }
+
+        window.addEventListener('scroll', function () { queued || (queued = requestAnimationFrame(paint)); }, { passive: true });
+        window.addEventListener('resize', measure);
+        if ('ResizeObserver' in window) new ResizeObserver(measure).observe(feed);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+        measure();
+    })();
+    </script>
+
+    <script>
+    // The page opens as the live site. Scrolling down swaps the short lists for the story; scrolling back to the very top restores the live page.
+    (function () {
+        var r = document.querySelector('.reveal'), about = document.getElementById('about');
+        if (!r || !about) return;
+        var down = ['ArrowDown', 'PageDown', ' ', 'Spacebar', 'End'], up = ['ArrowUp', 'PageUp', 'Home'];
+        var busy = false, lastY = window.scrollY, touchY = null;
+        function isOpen() { return r.classList.contains('open'); }
+        function lock() { busy = true; setTimeout(function () { busy = false; }, 900); }
+        function open() {
+            if (busy || isOpen()) return;
+            lock();
+            r.classList.add('open'); about.classList.add('opened');
+            setTimeout(function () { r.classList.add('done'); window.dispatchEvent(new Event('resize')); }, 900);
+            Array.prototype.forEach.call(r.querySelectorAll('img'), function (im) { im.loading = 'eager'; if (im.decode) im.decode().catch(function () {}); });
+        }
+        function close() {
+            if (busy || !isOpen()) return;
+            lock();
+            r.classList.remove('done');
+            void r.offsetHeight;
+            r.classList.remove('open'); about.classList.remove('opened');
+            window.scrollTo(0, 0);
+        }
+        window.addEventListener('wheel', function (e) {
+            if (e.deltaY > 0) open();
+            else if (e.deltaY < 0 && window.scrollY <= 0) close();
+        }, { passive: true });
+        window.addEventListener('touchstart', function (e) { touchY = e.touches[0].clientY; }, { passive: true });
+        window.addEventListener('touchmove', function (e) {
+            if (touchY === null) return;
+            var dy = e.touches[0].clientY - touchY;
+            if (dy < -8) open();
+            else if (dy > 8 && window.scrollY <= 0) close();
+        }, { passive: true });
+        window.addEventListener('keydown', function (e) {
+            if (down.indexOf(e.key) > -1) open();
+            else if (up.indexOf(e.key) > -1 && window.scrollY <= 0) close();
+        });
+        window.addEventListener('scroll', function () {
+            var y = window.scrollY;
+            if (y > lastY && y > 0) open();
+            else if (y <= 0 && lastY > 0) close();
+            lastY = y;
+        }, { passive: true });
+    })();
+    // Only the shelf on screen takes clicks and focus; the faded one underneath is inert.
+    (function () {
+        var sc = document.querySelector('.bookscene'), sets = document.querySelectorAll('.bookscene .shelf-set');
+        if (!sc || sets.length < 2) return;
+        function sync() {
+            var p = parseFloat(sc.style.getPropertyValue('--p')) || 0;
+            var pinned = document.documentElement.classList.contains('pinned');
+            var a = pinned && p >= .51, b = pinned && p < .51;
+            if (sets[0].inert !== a) sets[0].inert = a;
+            if (sets[1].inert !== b) sets[1].inert = b;
+        }
+        window.addEventListener('scroll', function () { requestAnimationFrame(sync); }, { passive: true });
+        window.addEventListener('resize', function () { requestAnimationFrame(sync); });
+        sync();
+    })();
+    </script>
     <script>
         // Simple navigation without page reloads
         function setActiveSection(targetId) {
+            if (!document.querySelector('.nav-link[href="#' + targetId + '"]')) return;
             const navLinks = document.querySelectorAll('.nav-link');
             const sections = document.querySelectorAll('.section');
 
